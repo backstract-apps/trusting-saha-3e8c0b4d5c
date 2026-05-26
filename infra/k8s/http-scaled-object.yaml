@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: trusting-saha-3e8c0b4d5c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-799a57-coll-f4bb6206dd194eef86b8cd8bda0d1fcc/ # e.g. /infallible-naveen-... trusting-saha-3e8c0b4d5c/
+  scaleTargetRef:
+    name: trusting-saha-3e8c0b4d5c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: trusting-saha-3e8c0b4d5c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
